@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data (keep raw scrapes out of git history)
+data/raw/
+data/interim/
+
+# OS/editor cruft
+.DS_Store
+.vscode/
+.idea/
+
+# Env/secrets
+.env
+EOF
