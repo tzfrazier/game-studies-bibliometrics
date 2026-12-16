@@ -1,10 +1,11 @@
 """
-fetch_gs_index.py
+fetch_articles.py
 
-Scrapes the Game Studies full-site author/article index at:
-    https://gamestudies.org/0601/archive/
+This code was vibe coded using Claude 5.0. This code scrapes the International Journal of Game Studies author/article index at:
+    https://gamestudies.org/0601/archive/ 
+An idiosyncacy of the site is that there is variance amoungst the coverage of each issues index. This variance does not have a relationship to the chronology of journal. To nsure completeness of a scrape to capture the journal's publishing history from 2001-2026, the page selected had everything up to volume 26, issue 3, whcih was targeted seporately.  
 
-The page contains a <dl id="authorlist"> with repeated <dd> entries,
+Index pages for the journal contain a <dl id="authorlist"> with repeated <dd> entries,
 each wrapping a "URI:" label and an <a href="..."> to the article. This
 script collects every article URL from that list.
 
@@ -16,6 +17,17 @@ div.leftaligned / div.rightaligned / div.feature blocks -> the
 class="summary" anchor), matching the logic validated in
 fetch_articles_modern.py. Those rows are merged in and de-duplicated
 against anything already pulled from the archive list.
+
+Intiially, the index page we landed on only had volumes 1-4 listed. 
+So, scrapers were written that went to each issues page, 
+and scrapped article data from that page into an index. 
+That approach involved multiple pings to the gamestudies.org server, 
+and so when a significantly more complete index was discovered 
+as we were exploring the website we changed tactics 
+so that we needed to interact with the site's servers less as we 
+built the index for scraping citations from articles. 
+
+
 
 OUTPUT:
     data/processed/GS_Index.csv
@@ -35,7 +47,7 @@ PATCH_ISSUE_URL = "https://gamestudies.org/2603"
 PATCH_VOLUME = "26"
 PATCH_ISSUE = "03"
 
-OUTPUT_PATH = os.path.join("data", "processed", "GS_Index.csv")
+OUTPUT_PATH = os.path.join("data", "processed", "data/processed/GS_Index.csv")
 FIELDNAMES = ["volume", "issue", "slug", "article_url", "link_text"]
 
 REQUEST_DELAY_SECONDS = 3.0
