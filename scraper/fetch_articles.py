@@ -47,7 +47,7 @@ PATCH_ISSUE_URL = "https://gamestudies.org/2603"
 PATCH_VOLUME = "26"
 PATCH_ISSUE = "03"
 
-OUTPUT_PATH = os.path.join("data", "processed", "data/processed/GS_Index.csv")
+OUTPUT_PATH = os.path.join("data", "processed", "GS_Index.csv")
 FIELDNAMES = ["volume", "issue", "slug", "article_url", "link_text"]
 
 REQUEST_DELAY_SECONDS = 3.0

@@ -103,15 +103,18 @@ def scrape_citations(article_url):
         print(f"  WARNING: no References <h3> found at {article_url}")
         return []
 
-    citations = []
     for sibling in references_h3.find_next_siblings():
+        # Stop as soon as the next section heading appears. Section order
+        # is not consistent across articles (e.g. some put Endnotes after
+        # References instead of before), so without this the loop would
+        # keep walking into the next section's <p> tags and scrape
+        # footnotes/endnotes as if they were references.
+        if sibling.name == "h3":
+            break
         if sibling.name == "p":
             text = inner_html_with_em(sibling)
             if text:
                 citations.append(text)
-        # keep going until div#article ends; find_next_siblings()
-        # naturally stops at the end of the parent div, so no explicit
-        # break condition is needed here.
 
     return citations
 
